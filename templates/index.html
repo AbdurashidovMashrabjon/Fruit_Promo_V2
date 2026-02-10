@@ -1,3 +1,4 @@
+<!--templates/index.html-->
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -10,12 +11,14 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <!-- ✅ NEW: Voting system styles -->
+    <link rel="stylesheet" href="{% static 'css/voting.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* Profile auth buttons */
+        /* ─── Profile auth buttons ─── */
         #profile-auth {
             display: flex;
             justify-content: flex-end;
@@ -62,7 +65,17 @@
             margin-bottom: 15px;
         }
 
-        /* Enhanced Instructions Styles */
+        /* ─── Header controls – only for menu screen ─── */
+        .menu-header-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        /* ─── Enhanced Instructions Styles ─── */
         .difficulty-guide {
             margin-top: 20px;
         }
@@ -118,6 +131,247 @@
             margin-bottom: 8px;
             line-height: 1.5;
         }
+
+        /* ═══════════════════════════════════════════
+           ✅ NEW: Profile Tabs
+        ═══════════════════════════════════════════ */
+        .profile-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-color: #3b82f6;
+            color: white;
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .tab-btn i {
+            margin-right: 6px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInTab 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── Voting Section header ─── */
+        .voting-section {
+            padding: 20px 0;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-header h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .section-header p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .section-header i {
+            margin-right: 8px;
+            color: #60a5fa;
+        }
+
+        /* ─── Voting History Items ─── */
+        #voting-history-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .vote-history-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .vote-history-item:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .vote-history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .vote-history-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 0;
+        }
+
+        .vote-history-date {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            white-space: nowrap;
+        }
+
+        .vote-history-value {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .vote-history-value.rating   { background: rgba(251,191,36,.25);  color: #fbbf24; }
+        .vote-history-value.binary-yes { background: rgba(16,185,129,.25); color: #10b981; }
+        .vote-history-value.binary-no  { background: rgba(239,68,68,.25);  color: #ef4444; }
+        .vote-history-value.choice   { background: rgba(139,92,246,.25);  color: #8b5cf6; }
+
+        .vote-history-comment {
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            font-size: 0.9rem;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid #3b82f6;
+        }
+
+        /* ─── Settings Section ─── */
+        .settings-section {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .setting-item label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .setting-item label i {
+            color: #60a5fa;
+            font-size: 1.2rem;
+        }
+
+        .setting-item select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-family: 'Fredoka', sans-serif;
+            cursor: pointer;
+        }
+
+        .setting-item input[type="checkbox"] {
+            width: 50px;
+            height: 26px;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 13px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .setting-item input[type="checkbox"]:checked {
+            background: #10b981;
+        }
+
+        .setting-item input[type="checkbox"]::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: white;
+            top: 0px;
+            left: 0px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .setting-item input[type="checkbox"]:checked::before {
+            left: 22px;
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .profile-tabs { gap: 8px; }
+
+            .tab-btn {
+                min-width: auto;
+                flex: 1 1 calc(50% - 4px);
+                padding: 10px 10px;
+                font-size: 0.82rem;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .setting-item select { width: 100%; }
+        }
     </style>
 </head>
 
@@ -125,25 +379,9 @@
 {% csrf_token %}
 <div id="loading">Loading...</div>
 
-<!-- Header Controls (Top Right) -->
-<div class="header-controls">
-    <button id="instructions-toggle" class="btn-control" title="Game Instructions" onclick="toggleInstructions()">
-        <i class="fas fa-question-circle"></i>
-    </button>
-    <button id="sound-toggle" class="btn-control" title="Toggle Sound">
-        <i class="fas fa-volume-up"></i>
-    </button>
-    <button id="theme-toggle" class="btn-control" title="Toggle Theme">
-        <i class="fas fa-moon"></i>
-    </button>
-    <button id="lang-toggle" class="btn-control" title="Change Language">
-        <span class="btn-lang">EN</span>
-    </button>
-</div>
-
 <div id="game-bg"></div>
 
-<!-- ================= INSTRUCTIONS MODAL (UPDATED) ================= -->
+<!-- ================= INSTRUCTIONS MODAL ================= -->
 <div id="instructions-modal" class="modal-overlay hidden">
     <div class="modal-content instructions-modal">
         <button class="modal-close" onclick="toggleInstructions()">
@@ -244,8 +482,23 @@
 
     <!-- ============ MENU ============ -->
     <div id="menu-screen" class="screen" data-testid="menu-screen">
+        <div class="menu-header-controls">
+            <button id="instructions-toggle" class="btn-control" title="Game Instructions" onclick="toggleInstructions()">
+                <i class="fas fa-question-circle"></i>
+            </button>
+            <button id="sound-toggle" class="btn-control" title="Toggle Sound">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button id="theme-toggle" class="btn-control" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="lang-toggle" class="btn-control" title="Change Language">
+                <span class="btn-lang">EN</span>
+            </button>
+        </div>
+
         <h1 class="logo-title">
-            <i class="fas fa-apple-alt"></i> KTNG GLOBAL TAS
+            <i class=></i> KTNG GLOBAL TAS
         </h1>
 
         <div class="menu-grid">
@@ -295,7 +548,6 @@
 
     <!-- ============ GAME ============ -->
     <div id="game-screen" class="screen hidden">
-        <!-- HUD at top (compact) -->
         <div id="game-controls-container">
             <div id="hud">
                 <div class="hud-box">
@@ -313,12 +565,10 @@
             </div>
         </div>
 
-        <!-- Game board (takes remaining space) -->
         <div id="game-board-container">
             <div id="game-grid" class="cards-grid-large"></div>
         </div>
 
-        <!-- Controls at bottom (footer style) -->
         <div id="bottom-controls">
             <button id="pause-btn" class="btn-game-control" onclick="game.togglePause()">
                 <i class="fas fa-pause"></i>
@@ -340,17 +590,95 @@
         </button>
     </div>
 
-    <!-- ============ PROFILE (UPDATED) ============ -->
+    <!-- ============ PROFILE (✅ UPDATED WITH VOTING) ============ -->
     <div id="profile-screen" class="screen hidden">
         <h2><i class="fas fa-user"></i> <span data-i18n="profile">Profile</span></h2>
 
-        <!-- 🔹 Login / Logout goes here -->
+        <!-- Login / Logout -->
         <div id="profile-auth"></div>
 
-        <!-- 🔹 Profile content -->
-        <div id="profile-content" class="scroll-box"></div>
+        <!-- ✅ NEW: Profile Tabs -->
+        <div class="profile-tabs">
+            <button class="tab-btn active" data-tab="stats" onclick="switchProfileTab('stats')">
+                <i class="fas fa-chart-line"></i> Statistics
+            </button>
+            <button class="tab-btn" data-tab="voting" onclick="switchProfileTab('voting')">
+                <i class="fas fa-poll"></i> Voting
+            </button>
+            <button class="tab-btn" data-tab="history" onclick="switchProfileTab('history')">
+                <i class="fas fa-history"></i> History
+            </button>
+            <button class="tab-btn" data-tab="settings" onclick="switchProfileTab('settings')">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </div>
 
-        <button class="btn-secondary" onclick="showMenu()">
+        <!-- Tab: Statistics (existing profile content) -->
+        <div id="tab-stats" class="tab-content active">
+            <div id="profile-content" class="scroll-box"></div>
+        </div>
+
+        <!-- Tab: Voting ✅ NEW -->
+        <div id="tab-voting" class="tab-content">
+            <div class="voting-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-poll-h"></i> Active Votings</h3>
+                    <p>Share your opinion and help us improve the game!</p>
+                </div>
+                <!-- Voting cards rendered by voting.js -->
+                <div id="voting-container"></div>
+
+                <!-- User's voting history -->
+                <div class="section-header" style="margin-top: 40px;">
+                    <h3><i class="fas fa-history"></i> Your Voting History</h3>
+                </div>
+                <div id="voting-history-container"></div>
+            </div>
+        </div>
+
+        <!-- Tab: History -->
+        <div id="tab-history" class="tab-content">
+            <div id="game-history-container" class="scroll-box"></div>
+        </div>
+
+        <!-- Tab: Settings -->
+        <div id="tab-settings" class="tab-content">
+            <div class="settings-section">
+                <div class="setting-item">
+                    <label for="setting-theme">
+                        <i class="fas fa-palette"></i> Theme
+                    </label>
+                    <select id="setting-theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="setting-language">
+                        <i class="fas fa-language"></i> Language
+                    </label>
+                    <select id="setting-language">
+                        <option value="en">English</option>
+                        <option value="uz">O'zbekcha</option>
+                        <option value="ru">Русский</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="setting-sound">
+                        <i class="fas fa-volume-up"></i> Sound
+                    </label>
+                    <input type="checkbox" id="setting-sound" checked>
+                </div>
+
+                <button class="btn-primary" onclick="saveSettings()" style="margin-top: 10px; width: 100%;">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+
+        <button class="btn-secondary" onclick="showMenu()" style="margin-top: 20px;">
             <i class="fas fa-home"></i> <span data-i18n="back">Back</span>
         </button>
     </div>
@@ -360,11 +688,12 @@
         <h2><i class="fas fa-flag-checkered"></i> <span data-i18n="game_over">Game Over</span></h2>
 
         <div class="score-box" style="text-align: center; margin: 20px 0;">
-            <span style="font-size: 1.2rem; display: block; margin-bottom: 5px;"><i class="fas fa-star"></i> <span data-i18n="score">Score</span></span>
+            <span style="font-size: 1.2rem; display: block; margin-bottom: 5px;">
+                <i class="fas fa-star"></i> <span data-i18n="score">Score</span>
+            </span>
             <span id="final-score" style="font-size: 3rem; font-weight: bold; color: #4CAF50;">0</span>
         </div>
 
-        <!-- Game Statistics -->
         <div id="game-stats" style="margin: 20px 0;"></div>
 
         <div id="promos-won-container"></div>
@@ -373,22 +702,181 @@
             <i class="fas fa-home"></i> <span data-i18n="main_menu">Main Menu</span>
         </button>
     </div>
-</div>
 
-<!-- Scripts -->
+</div><!-- /#app -->
+
+<!-- ================= SCRIPTS ================= -->
 <script src="{% static 'js/utils.js' %}"></script>
 <script src="{% static 'js/sounds.js' %}"></script>
 <script src="{% static 'js/api.js' %}"></script>
 <script src="{% static 'js/ui.js' %}"></script>
 <script src="{% static 'js/game.js' %}"></script>
 <script src="{% static 'js/main.js' %}"></script>
+<!-- ✅ NEW: Voting system script -->
+<script src="{% static 'js/voting.js' %}"></script>
 
 <script>
-// Toggle instructions modal
-function toggleInstructions() {
-    const modal = document.getElementById('instructions-modal');
-    modal.classList.toggle('hidden');
-}
+    /* ─── Instructions modal toggle (existing) ─── */
+    function toggleInstructions() {
+        const modal = document.getElementById('instructions-modal');
+        modal.classList.toggle('hidden');
+    }
+
+    /* ════════════════════════════════════════════
+       ✅ NEW: Profile Tab Switching
+    ════════════════════════════════════════════ */
+    function switchProfileTab(tabName) {
+        // Deactivate all tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+            content.style.display = 'none';
+        });
+
+        // Activate selected tab
+        const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+        const activeContent = document.getElementById(`tab-${tabName}`);
+
+        if (activeBtn)     activeBtn.classList.add('active');
+        if (activeContent) { activeContent.classList.add('active'); activeContent.style.display = 'block'; }
+
+        // Load tab-specific data
+        if (tabName === 'voting')  loadVotingTab();
+        if (tabName === 'history') loadHistoryTab();
+    }
+
+    /* ─── Load Voting tab ─── */
+    async function loadVotingTab() {
+        // Init voting system if needed
+        if (!VotingSystem.votings || VotingSystem.votings.length === 0) {
+            await VotingSystem.init();
+        }
+        VotingSystem.renderVotings('voting-container');
+
+        // Load user voting history (only when logged in)
+        if (window.currentPlayer) {
+            await renderVotingHistory();
+        } else {
+            document.getElementById('voting-history-container').innerHTML = `
+                <p style="color:rgba(255,255,255,0.5);text-align:center;padding:20px;">
+                    Log in to see your voting history.
+                </p>`;
+        }
+    }
+
+    /* ─── Render voting history list ─── */
+    async function renderVotingHistory() {
+        const container = document.getElementById('voting-history-container');
+        container.innerHTML = '<p style="color:rgba(255,255,255,0.5);text-align:center">Loading...</p>';
+
+        try {
+            const votes = await VotingSystem.loadUserVotes();
+
+            if (!votes || votes.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.5);">
+                        <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:15px;display:block;"></i>
+                        <p>No voting history yet — cast your first vote above!</p>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            votes.forEach(vote => {
+                let valueDisplay = '';
+                let valueClass   = '';
+
+                if (vote.value.type === 'rating') {
+                    valueDisplay = '⭐'.repeat(vote.value.rating);
+                    valueClass   = 'rating';
+                } else if (vote.value.type === 'binary') {
+                    valueDisplay = vote.value.answer === 'Yes' ? '✅ Yes' : '❌ No';
+                    valueClass   = vote.value.answer === 'Yes' ? 'binary-yes' : 'binary-no';
+                } else if (vote.value.type === 'choice') {
+                    valueDisplay = vote.value.choice;
+                    valueClass   = 'choice';
+                }
+
+                const date = new Date(vote.voted_at).toLocaleDateString();
+
+                html += `
+                    <div class="vote-history-item">
+                        <div class="vote-history-header">
+                            <h4 class="vote-history-title">${vote.category.title}</h4>
+                            <span class="vote-history-date">${date}</span>
+                        </div>
+                        <div class="vote-history-value ${valueClass}">${valueDisplay}</div>
+                        ${vote.comment
+                            ? `<div class="vote-history-comment">"${vote.comment}"</div>`
+                            : ''}
+                    </div>`;
+            });
+
+            container.innerHTML = html;
+        } catch (err) {
+            console.error('[VotingHistory] Error:', err);
+            container.innerHTML = '<p style="color:#ef4444;text-align:center;">Failed to load history.</p>';
+        }
+    }
+
+    /* ─── Load History tab (game sessions) ─── */
+    function loadHistoryTab() {
+        const container = document.getElementById('game-history-container');
+        // Your existing profile history content is already rendered into
+        // #profile-content by ui.js / main.js.
+        // Here we just copy it across so it appears in the History tab too.
+        const existing = document.getElementById('profile-content');
+        if (existing && existing.innerHTML.trim()) {
+            container.innerHTML = existing.innerHTML;
+        } else {
+            container.innerHTML = '<p style="color:rgba(255,255,255,0.5);text-align:center;padding:20px;">No game history yet.</p>';
+        }
+    }
+
+    /* ─── Save settings ─── */
+    function saveSettings() {
+        const theme    = document.getElementById('setting-theme').value;
+        const language = document.getElementById('setting-language').value;
+        const sound    = document.getElementById('setting-sound').checked;
+
+        // Apply theme
+        document.body.dataset.theme = theme;
+
+        // Persist
+        localStorage.setItem('game-theme',    theme);
+        localStorage.setItem('game-language', language);
+        localStorage.setItem('game-sound',    sound);
+
+        // Sync with existing game systems if they exist
+        if (typeof setTheme    === 'function') setTheme(theme);
+        if (typeof setLanguage === 'function') setLanguage(language);
+        if (typeof setSound    === 'function') setSound(sound);
+
+        // Visual feedback
+        const btn = document.querySelector('#tab-settings .btn-primary');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Saved!';
+        btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+        setTimeout(() => {
+            btn.innerHTML = original;
+            btn.style.background = '';
+        }, 2000);
+    }
+
+    /* ─── Restore saved settings on load ─── */
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('game-theme');
+        const savedLang  = localStorage.getItem('game-language');
+        const savedSound = localStorage.getItem('game-sound');
+
+        const themeEl = document.getElementById('setting-theme');
+        const langEl  = document.getElementById('setting-language');
+        const soundEl = document.getElementById('setting-sound');
+
+        if (themeEl && savedTheme) themeEl.value = savedTheme;
+        if (langEl  && savedLang)  langEl.value  = savedLang;
+        if (soundEl && savedSound !== null) soundEl.checked = (savedSound === 'true');
+    });
 </script>
 
 </body>

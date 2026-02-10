@@ -1,3 +1,4 @@
+# config/settings.py
 import os
 from pathlib import Path
 import dj_database_url
@@ -11,13 +12,13 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    'retail-detailed-van-particle.trycloudflare.com',
+    'mine-boxed-kitty-fort.trycloudflare.com',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost',
     'http://127.0.0.1',
-    'https://retail-detailed-van-particle.trycloudflare.com',
+    'https://mine-boxed-kitty-fort.trycloudflare.com',
 ]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
@@ -39,6 +40,7 @@ INSTALLED_APPS = [
     # Local apps
     'core',
     'rewards',
+
 ]
 
 MIDDLEWARE = [

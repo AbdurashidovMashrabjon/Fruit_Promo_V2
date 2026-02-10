@@ -11,7 +11,7 @@ window.showToast = function (msg) {
       newRoot.id = 'toast-root';
       document.body.appendChild(newRoot);
   }
-  
+
   const container = document.getElementById("toast-root");
   const el = document.createElement("div");
   el.className = "toast";
